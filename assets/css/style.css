@@ -1,0 +1,377 @@
+/*==================================
+Google Font
+==================================*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/*==================================
+Variables
+==================================*/
+:root {
+
+    --primary: #5b5ce2;
+    --primary-light: #EEF2FF;
+
+    --sidebar: #111827;
+    --sidebar-hover: #1F2937;
+
+    --white: #fff;
+
+    --body: #F3F4F6;
+
+    --text: #111827;
+    --text-light: #6B7280;
+
+    --border: #E5E7EB;
+
+    --success: #10B981;
+    --danger: #EF4444;
+    --warning: #F59E0B;
+
+    --radius: 18px;
+
+    --shadow:
+        0 10px 30px rgba(0, 0, 0, .08);
+
+}
+
+/*==================================
+Reset
+==================================*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+}
+
+body {
+
+    font-family: "Inter", sans-serif;
+
+    background: var(--body);
+
+    color: var(--text);
+
+    overflow: hidden;
+
+}
+
+a {
+
+    text-decoration: none ;
+
+}
+
+ul {
+
+    list-style: none;
+
+}
+
+button {
+
+    border: none;
+
+    background: none;
+
+    cursor: pointer;
+
+}
+
+input {
+
+    outline: none;
+
+}
+
+/* ///////////css start here//////// */
+.dashboard {
+    display: flex;
+    height: 100vh;
+}
+
+.dashboard .side-bar {
+    width: 260px;
+    flex-direction: column;
+    display: flex;
+    background-color: #000;
+    padding: 20px 0;
+    transition: .3s;
+}
+
+.dashboard .side-bar.collapsed {
+    width: 80px;
+}
+
+.dashboard .side-bar.collapsed .links span {
+    display: none;
+}
+
+.dashboard .side-bar .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 22px;
+    border-bottom: 1px solid #2b2d3d;
+    color: #fff;
+    padding: 0 20px 15px;
+    height: 75px;
+    text-decoration: none;
+}
+
+
+.dashboard .side-bar .logo img {
+    width: 100%;
+}
+
+.dashboard .side-bar .links {
+    flex: 1;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.dashboard .side-bar .links a {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    color: #c8cede;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: .2s;
+    overflow: hidden;
+
+}
+
+.dashboard .side-bar .links a.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+.dashboard .side-bar .links a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.dashboard .side-bar .logout-btn {
+    margin-top: auto;
+}
+.dashboard .side-bar .logout-btn a{
+        border: 1px solid #ffffff63;
+}
+
+.dashboard .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dashboard .top-bar {
+    height: 70px;
+    padding: 0 22px;
+    gap: 20px;
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.dashboard .top-bar .ham {
+    font-size: 16px;
+    height: 40px;
+    width: 40px;
+    background-color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.dashboard .top-bar .search {
+    padding: 10px 14px;
+    min-width: 260px;
+    border-radius: 10px;
+    background: #f2f4f8;
+}
+
+.dashboard .top-bar input {
+    border: none;
+    background: none;
+    outline: none;
+    width: 100%;
+}
+
+.dashboard .top-bar .profile {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+}
+
+.dashboard .top-bar .notify {
+    position: relative;
+}
+
+.dashboard .top-bar .dot {
+    height: 10px;
+    width: 10px;
+    background-color: red;
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-radius: 100%;
+
+}
+.dashboard .top-bar .profile .fa-solid {
+    font-size: 24px;
+    color: var(--primary);
+}
+.dashboard .top-bar .admin {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.dropdown-toggle::after {
+    display: none !important;
+}
+
+.dashboard .top-bar .profile-pic {
+    height: 45px;
+    width: 45px;
+}
+
+.dashboard .top-bar .profile-pic img {
+    width: 100%;
+}
+
+.dashboard .content {
+    flex: 1;
+    padding: 24px;
+    overflow: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06)
+}
+
+.card h4 {
+    color: #666;
+    font-size: 14px
+}
+
+.value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 8px
+}
+
+.table {
+    margin-top: 24px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06)
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+th,
+td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid #eee
+}
+
+
+.logout-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: #0000007d;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.logout-overlay.active {
+    display: flex;
+}
+
+.logout-confirm {
+    padding: 50px;
+    background-color: var(--white);
+    gap: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+}
+
+
+
+.logout-confirm .btns{
+    display: flex;
+    gap: 20px;
+}
+
+.theme-btn {
+    padding: 10px 30px;
+    text-decoration: none;
+    color: var(--white);
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.theme-btn.primary {
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.theme-btn.primary:hover {
+    background-color: var(--white);
+    color: var(--primary);
+}
+.theme-btn.secondary {
+    background-color: var(--white);
+    color: var(--primary);
+    border:1px solid var(--primary);
+}
+
+.theme-btn.secondary:hover {
+        background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
