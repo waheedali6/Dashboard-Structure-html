@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard structure</title>
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
+    <!-- <link rel="stylesheet" href="assets/css/responsive.css"> -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -16,16 +16,16 @@
 
     <div class="dashboard">
         <aside class="side-bar" id="sidebar">
-            <a href="#" class="logo">
+            <a href="index.html" class="logo">
                 <img src="assets/img/logo.png" class="big-logo" alt="Logo">
                 <h4 class="small-logo" style="display: none;">LG</h4>
             </a>
             <ul class="links">
-                <li><a class="active" href="#"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
-                <li><a href="#"><i class="fa-solid fa-users"></i> <span>Users</span></a></li>
-                <li><a href="#"><i class="fa-solid fa-box"></i> <span>Orders</span></a></li>
-                <li><a href="#"><i class="fa-solid fa-chart-line"></i> <span>Analytics</span></a></li>
-                <li><a href="#"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
+                <li><a class="link active" href="index.html"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+                <li><a class="link" href="users.html"><i class="fa-solid fa-users"></i> <span>Users</span></a></li>
+                <li><a class="link" href="#"><i class="fa-solid fa-box"></i> <span>Orders</span></a></li>
+                <li><a class="link" href="#"><i class="fa-solid fa-chart-line"></i> <span>Analytics</span></a></li>
+                <li><a class="link" href="#"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
                 <li class="logout-btn logout-toggle"><a href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span>Logout</span></a></li>
             </ul>
@@ -140,6 +140,8 @@
         const sideBar = document.getElementById('sidebar');
         const smLogo = document.querySelector('.small-logo');
         const bgLogo = document.querySelector('.big-logo');
+        const links = document.querySelectorAll('.links a');
+        
 
         toggleBtn.addEventListener('click', () => {
             sideBar.classList.toggle("collapsed");
@@ -154,6 +156,13 @@
 
         })
 
+        links.forEach((item) => {
+            item.addEventListener('click', () => {
+                links.forEach(btn => btn.classList.remove('active'));
+                item.classList.add('active')
+            })
+        })
+
 
         ////////logout-popup///////
         const logoutToggleBtn = document.querySelectorAll('.logout-toggle');
@@ -162,7 +171,6 @@
         logoutToggleBtn.forEach((item) => {
             item.addEventListener('click', () => {
                 logoutOverlay.classList.toggle('active')
-                console.log("clicked")
             })
         })
     </script>
