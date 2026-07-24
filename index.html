@@ -16,12 +16,16 @@
 
     <div class="dashboard">
         <aside class="side-bar" id="sidebar">
+            <div class="side-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
             <a href="index.html" class="logo">
-                <img src="assets/img/logo.png" class="big-logo" alt="Logo">
-                <h4 class="small-logo" style="display: none;">LG</h4>
+                <!-- <img src="assets/img/logo.png" class="big-logo" alt="Logo"> -->
+                <h4 class="small-logo">LG</h4>
             </a>
             <ul class="links">
-                <li><a class="link active" href="index.html"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+                <li><a class="link active" href="index.html"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+                </li>
                 <li><a class="link" href="users.html"><i class="fa-solid fa-users"></i> <span>Users</span></a></li>
                 <li><a class="link" href="#"><i class="fa-solid fa-box"></i> <span>Orders</span></a></li>
                 <li><a class="link" href="#"><i class="fa-solid fa-chart-line"></i> <span>Analytics</span></a></li>
@@ -30,6 +34,7 @@
                         <span>Logout</span></a></li>
             </ul>
         </aside>
+        <div class="overlay"></div>
         <div class="main">
             <div class="top-bar">
                 <div class="ham" id="sidebar-toggler">
@@ -140,19 +145,25 @@
         const sideBar = document.getElementById('sidebar');
         const smLogo = document.querySelector('.small-logo');
         const bgLogo = document.querySelector('.big-logo');
-        const links = document.querySelectorAll('.links a');
-        
-
+        const links = document.querySelectorAll('.links .link');
+        const o = document.querySelector('.overlay')
+        const sideClose = document.querySelector('.side-close-btn')
+        sideClose.onclick = () => {
+            sideBar.classList.remove('show');
+            o.classList.remove('show')
+        }
+        o.onclick = () => {
+            sideBar.classList.remove('show');
+            o.classList.remove('show')
+        }
         toggleBtn.addEventListener('click', () => {
-            sideBar.classList.toggle("collapsed");
-            if (smLogo.style.display == "none") {
-                smLogo.style.display = "block"
-                bgLogo.style.display = "none"
+            if (window.innerWidth <= 991) {
+                sideBar.classList.toggle('show');
+                o.classList.toggle('show')
             } else {
-                smLogo.style.display = "none"
-                bgLogo.style.display = "block"
-            }
 
+                sideBar.classList.toggle("collapsed");
+            }
 
         })
 
@@ -171,6 +182,8 @@
         logoutToggleBtn.forEach((item) => {
             item.addEventListener('click', () => {
                 logoutOverlay.classList.toggle('active')
+                sideBar.classList.remove('show');
+                o.classList.remove('show')
             })
         })
     </script>
