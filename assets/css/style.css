@@ -136,6 +136,14 @@ input {
     display: none;
 }
 
+/* .show {
+    display: block !important;
+} */
+
+.hide {
+    display: none !important;
+}
+
 .dashboard .side-bar .logo {
     display: flex;
     align-items: center;
@@ -174,6 +182,13 @@ input {
     transition: .2s;
     overflow: hidden;
 
+}
+
+.dashboard .side-bar .small-logo {
+    /* display: none; */
+}
+.dashboard .side-bar .big-logo {
+    /* display: none; */
 }
 
 .dashboard .side-bar .links .link.active {

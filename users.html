@@ -20,13 +20,13 @@
                 <i class="fa-solid fa-xmark"></i>
             </div>
             <a href="index.html" class="logo">
-                <!-- <img src="assets/img/logo.png" class="big-logo" alt="Logo"> -->
-                <h4 class="small-logo">LG</h4>
+                <img src="assets/img/logo.png" class="big-logo" alt="Logo">
+                <h4 class="small-logo hide">LG</h4>
             </a>
             <ul class="links">
-                <li><a class="link" href="index.html"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+                <li><a class="link active" href="index.html"><i class="fa-solid fa-house"></i> <span>Home</span></a>
                 </li>
-                <li><a class="link active" href="users.html"><i class="fa-solid fa-users"></i> <span>Users</span></a></li>
+                <li><a class="link" href="users.html"><i class="fa-solid fa-users"></i> <span>Users</span></a></li>
                 <li><a class="link" href="#"><i class="fa-solid fa-box"></i> <span>Orders</span></a></li>
                 <li><a class="link" href="#"><i class="fa-solid fa-chart-line"></i> <span>Analytics</span></a></li>
                 <li><a class="link" href="#"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
@@ -138,55 +138,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
-    <script>
-
-        /////////side-bar//////////
-        const toggleBtn = document.getElementById('sidebar-toggler');
-        const sideBar = document.getElementById('sidebar');
-        const smLogo = document.querySelector('.small-logo');
-        const bgLogo = document.querySelector('.big-logo');
-        const links = document.querySelectorAll('.links .link');
-        const o = document.querySelector('.overlay')
-        const sideClose = document.querySelector('.side-close-btn')
-        sideClose.onclick = () => {
-            sideBar.classList.remove('show');
-            o.classList.remove('show')
-        }
-        o.onclick = () => {
-            sideBar.classList.remove('show');
-            o.classList.remove('show')
-        }
-        toggleBtn.addEventListener('click', () => {
-            if (window.innerWidth <= 991) {
-                sideBar.classList.toggle('show');
-                o.classList.toggle('show')
-            } else {
-
-                sideBar.classList.toggle("collapsed");
-            }
-
-        })
-
-        links.forEach((item) => {
-            item.addEventListener('click', () => {
-                links.forEach(btn => btn.classList.remove('active'));
-                item.classList.add('active')
-            })
-        })
-
-
-        ////////logout-popup///////
-        const logoutToggleBtn = document.querySelectorAll('.logout-toggle');
-        const logoutOverlay = document.querySelector('.logout-overlay');
-
-        logoutToggleBtn.forEach((item) => {
-            item.addEventListener('click', () => {
-                logoutOverlay.classList.toggle('active')
-                sideBar.classList.remove('show');
-                o.classList.remove('show')
-            })
-        })
-    </script>
+ <script src="assets/js/script.js"></script>
 </body>
 
 </html>
